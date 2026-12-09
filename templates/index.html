@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ATMOS IQ | Smart IoT Weather Station</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="logo">AQ</div>
+            <div>
+                <h1>ATMOS IQ</h1>
+                <p>Intelligent Environmental Monitoring</p>
+            </div>
+        </div>
+
+        <div class="header-status">
+            <span class="simulation-badge">
+                SIMULATION MODE
+            </span>
+
+            <span id="connection-status"
+                  class="status-badge">
+                Connecting...
+            </span>
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="hero">
+            <div>
+                <p class="eyebrow">ENVIRONMENTAL INTELLIGENCE</p>
+                <h2>Weather Monitoring Station</h2>
+                <p>Real-time IoT telemetry and analytics</p>
+            </div>
+
+            <div class="station-info">
+                <span>STATION 01</span>
+                <strong>ESP32-S3</strong>
+                <small id="last-updated">
+                    Waiting for data...
+                </small>
+            </div>
+        </section>
+
+        <section class="notice">
+            Environmental readings are simulated.
+            Wi-Fi signal strength is measured by the ESP32.
+        </section>
+
+        <!-- Weather monitoring cards -->
+
+        <section class="metrics-grid">
+
+            <article class="metric-card temperature">
+                <div class="metric-heading">
+                    <span>Temperature</span>
+                    <span class="metric-icon">🌡️</span>
+                </div>
+
+                <div class="metric-value">
+                    <span id="temperature">--</span>
+                    <small>°C</small>
+                </div>
+
+                <div class="metric-stats">
+                    <span>Min <b id="temp-min">--</b></span>
+                    <span>Max <b id="temp-max">--</b></span>
+                    <span>Avg <b id="temp-avg">--</b></span>
+                </div>
+            </article>
+
+            <article class="metric-card humidity">
+                <div class="metric-heading">
+                    <span>Humidity</span>
+                    <span class="metric-icon">💧</span>
+                </div>
+
+                <div class="metric-value">
+                    <span id="humidity">--</span>
+                    <small>%</small>
+                </div>
+
+                <div class="metric-stats">
+                    <span>Min <b id="hum-min">--</b></span>
+                    <span>Max <b id="hum-max">--</b></span>
+                    <span>Avg <b id="hum-avg">--</b></span>
+                </div>
+            </article>
+
+            <article class="metric-card light">
+                <div class="metric-heading">
+                    <span>Light Level</span>
+                    <span class="metric-icon">☀️</span>
+                </div>
+
+                <div class="metric-value">
+                    <span id="light">--</span>
+                    <small>%</small>
+                </div>
+
+                <div class="metric-stats">
+                    <span>Min <b id="light-min">--</b></span>
+                    <span>Max <b id="light-max">--</b></span>
+                    <span>Avg <b id="light-avg">--</b></span>
+                </div>
+            </article>
+
+            <article class="metric-card signal">
+                <div class="metric-heading">
+                    <span>Wi-Fi Signal</span>
+                    <span class="metric-icon">📶</span>
+                </div>
+
+                <div class="metric-value">
+                    <span id="rssi">--</span>
+                    <small>dBm</small>
+                </div>
+
+                <div class="metric-stats">
+                    <span>Min <b id="rssi-min">--</b></span>
+                    <span>Max <b id="rssi-max">--</b></span>
+                    <span>Avg <b id="rssi-avg">--</b></span>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Live monitoring charts -->
+
+        <section class="charts-grid">
+
+            <article class="panel">
+                <h3>Temperature Analytics</h3>
+                <p>Last 20 readings</p>
+                <canvas id="temperature-chart"></canvas>
+            </article>
+
+            <article class="panel">
+                <h3>Humidity Analytics</h3>
+                <p>Last 20 readings</p>
+                <canvas id="humidity-chart"></canvas>
+            </article>
+
+            <article class="panel">
+                <h3>Light Level Analytics</h3>
+                <p>Simulated light variation</p>
+                <canvas id="light-chart"></canvas>
+            </article>
+
+            <article class="panel">
+                <h3>Network Signal Analytics</h3>
+                <p>ESP32 wireless signal strength</p>
+                <canvas id="signal-chart"></canvas>
+            </article>
+
+        </section>
+
+        <!-- System status and alerts -->
+
+        <section class="system-grid">
+
+            <article class="panel">
+                <h3>System Information</h3>
+
+                <div class="info-row">
+                    <span>Device</span>
+                    <strong>ESP32-S3</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Protocol</span>
+                    <strong>MQTT</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Sampling Interval</span>
+                    <strong>5 Seconds</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Total Records</span>
+                    <strong id="total-records">0</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Analyzed Records</span>
+                    <strong id="analyzed-records">0</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Last Data Received</span>
+                    <strong id="last-seen">--</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Atmospheric Pressure</span>
+                    <strong>Sensor Pending</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Built-in Alert System</span>
+                    <strong style="color: #4ade80;">Enabled</strong>
+                </div>
+
+            </article>
+
+            <article class="panel">
+                <h3>Intelligent Alert Center</h3>
+
+                <div id="alerts-container">
+                    Waiting for system data...
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Historical records -->
+
+        <section class="panel history-panel">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Weather Data History</h3>
+                    <p>Latest 20 recorded observations</p>
+                </div>
+
+                <a class="download-button"
+                   href="/api/download">
+                    Download CSV
+                </a>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Reading ID</th>
+                            <th>Timestamp</th>
+                            <th>Temperature</th>
+                            <th>Humidity</th>
+                            <th>Light</th>
+                            <th>Wi-Fi Signal</th>
+                            <th>Mode</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="history-body">
+                        <tr>
+                            <td colspan="7">
+                                Waiting for weather data...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            ATMOS IQ — Smart IoT Weather Monitoring System
+        </p>
+        <p>
+            ESP32 · MQTT · Python · Flask
+        </p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}">
+    </script>
+
+</body>
+</html>
